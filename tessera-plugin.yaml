@@ -1,5 +1,5 @@
 id: universal_remote
-version: 0.1.0
+version: 0.2.0
 api: "0.12"
 icon: remote-tv
 maintainer: local
@@ -38,3 +38,7 @@ tiles:
       - { id: volume_via_media_player, kind: toggle, label: opt_vol_mp, hint: opt_vol_mp_hint, default: true }
       - { id: touchpad_step_mm, kind: number, min: 3, max: 20, step: 1, unit: mm, default: 7, label: opt_step_mm, hint: opt_step_mm_hint }
       - { id: touchpad_repeat_ms, kind: number, min: 50, max: 500, step: 10, unit: ms, default: 140, label: opt_repeat_ms, hint: opt_repeat_ms_hint }
+      - { id: touchpad_hold_ms, kind: number, min: 200, max: 2000, step: 50, unit: ms, default: 500, label: opt_touchpad_hold_ms, hint: opt_touchpad_hold_ms_hint }
+      - { id: back_hold_ms, kind: number, min: 100, max: 3000, step: 50, unit: ms, default: 300, label: opt_back_hold_ms, hint: opt_back_hold_ms_hint }
+      - { id: launch_kodi_hold_ms, kind: number, min: 500, max: 15000, step: 500, unit: ms, default: 10000, label: opt_launch_kodi_hold_ms, hint: opt_launch_kodi_hold_ms_hint }
+      - { id: kodi_menu_hold_ms, kind: number, min: 100, max: 3000, step: 50, unit: ms, default: 300, label: opt_kodi_menu_hold_ms, hint: opt_kodi_menu_hold_ms_hint }

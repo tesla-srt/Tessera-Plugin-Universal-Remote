@@ -20,6 +20,14 @@
     "opt_step_mm": "Touchpad step distance",
     "opt_step_mm_hint": "Drag distance per D-pad step",
     "opt_repeat_ms": "Touchpad repeat interval",
-    "opt_repeat_ms_hint": "Minimum delay between repeated D-pad steps"
+    "opt_repeat_ms_hint": "Minimum delay between repeated D-pad steps",
+    "opt_touchpad_hold_ms": "Touchpad hold time",
+    "opt_touchpad_hold_ms_hint": "Hold duration before firing context menu (default: 500 ms)",
+    "opt_back_hold_ms": "Back button hold time",
+    "opt_back_hold_ms_hint": "Hold duration before sending ADB Esc / keyevent 111 (default: 300 ms)",
+    "opt_launch_kodi_hold_ms": "Kodi button hold time",
+    "opt_launch_kodi_hold_ms_hint": "Hold duration before force-stopping Kodi (default: 10000 ms)",
+    "opt_kodi_menu_hold_ms": "Kodi info/menu hold time",
+    "opt_kodi_menu_hold_ms_hint": "Hold duration before sending ADB keyevent 61 (default: 300 ms)"
   }
 }
