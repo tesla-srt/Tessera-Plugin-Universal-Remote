@@ -1,0 +1,40 @@
+id: universal_remote
+version: 0.0.1
+api: "0.12"
+icon: remote-tv
+maintainer: local
+license: MIT
+stage: alpha
+topics: [media, home]
+requires:
+  esphome: 2026.6.2
+boards: any
+flash_kb: 8
+
+permissions:
+  home_assistant_actions:
+    - remote.send_command
+    - media_player.volume_up
+    - media_player.volume_down
+    - media_player.volume_mute
+    - androidtv.adb_command
+    - script.living_room_launch_kodi
+    - script.force_stop_kodi_living_room
+
+tiles:
+  - id: remote
+    name: Universal Remote
+    icon: remote-tv
+    sizes: { min: 2x2, max: 6x6 }
+    memory: 4000
+    domains: [media_player, remote]
+    attributes: [is_volume_muted]
+    options:
+      - { id: remote_id, kind: text, label: Remote Entity, hint: "Default: remote.living_room_tv" }
+      - { id: media_player_id, kind: text, label: Media Player Entity, hint: "Default: media_player.living_room_tv_remote" }
+      - { id: adb_entity, kind: text, label: ADB Entity, hint: "Default: media_player.living_room_living_room_tv_adb" }
+      - { id: launch_kodi_script, kind: text, label: Launch Kodi Script, hint: "Default: script.living_room_launch_kodi" }
+      - { id: stop_kodi_script, kind: text, label: Force Stop Kodi Script, hint: "Default: script.force_stop_kodi_living_room" }
+      - { id: volume_via_media_player, kind: toggle, label: Volume via Media Player, hint: "Use media_player volume services instead of remote keys", default: true }
+      - { id: touchpad_step_mm, kind: number, min: 3, max: 20, step: 1, unit: mm, default: 7, label: Touchpad Step Distance, hint: "Drag distance per D-pad step" }
+      - { id: touchpad_repeat_ms, kind: number, min: 50, max: 500, step: 10, unit: ms, default: 140, label: Touchpad Repeat Interval, hint: "Minimum delay between repeated D-pad steps" }
