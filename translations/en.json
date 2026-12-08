@@ -1,0 +1,25 @@
+{
+  "_meta": { "name": "English" },
+  "screen": {},
+  "app": {
+    "name": "Universal Remote",
+    "summary": "Android TV and Kodi remote with swipe touchpad, volume rocker, and hold actions.",
+    "tile_name": "Universal Remote",
+    "opt_remote_id": "Remote entity",
+    "opt_remote_id_hint": "Default: remote.living_room_tv",
+    "opt_media_player_id": "Media player entity",
+    "opt_media_player_id_hint": "Default: media_player.living_room_tv_remote",
+    "opt_adb_entity": "ADB entity",
+    "opt_adb_entity_hint": "Default: media_player.living_room_living_room_tv_adb",
+    "opt_launch_kodi": "Launch Kodi script",
+    "opt_launch_kodi_hint": "Default: script.living_room_launch_kodi",
+    "opt_stop_kodi": "Force stop Kodi script",
+    "opt_stop_kodi_hint": "Default: script.force_stop_kodi_living_room",
+    "opt_vol_mp": "Volume via media player",
+    "opt_vol_mp_hint": "Use media_player volume services instead of remote keys",
+    "opt_step_mm": "Touchpad step distance",
+    "opt_step_mm_hint": "Drag distance per D-pad step",
+    "opt_repeat_ms": "Touchpad repeat interval",
+    "opt_repeat_ms_hint": "Minimum delay between repeated D-pad steps"
+  }
+}
