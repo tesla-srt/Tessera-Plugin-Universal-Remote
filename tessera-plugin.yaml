@@ -1,6 +1,6 @@
 id: universal_remote
 version: 0.3.0
-api: "0.12"
+api: "0.26"
 icon: remote-tv
 maintainer: local
 license: MIT
