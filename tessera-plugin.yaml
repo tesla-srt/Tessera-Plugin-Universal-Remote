@@ -1,5 +1,5 @@
 id: universal_remote
-version: 0.3.0
+version: 0.3.1
 api: "0.26"
 icon: remote-tv
 maintainer: local
@@ -14,10 +14,12 @@ flash_kb: 8
 permissions:
   home_assistant_actions:
     - remote.send_command
+    - remote.turn_on
     - media_player.volume_up
     - media_player.volume_down
     - media_player.volume_mute
     - androidtv.adb_command
+    - remote.turn_on
     - button.press
     - script.living_room_launch_kodi
     - script.force_stop_kodi_living_room
@@ -51,8 +53,11 @@ tiles:
     memory: 2000
     domains: [button, remote, media_player]
     options:
+      - { id: remote_id, kind: text, label: opt_remote_id, hint: opt_remote_id_hint }
+      - { id: adb_entity, kind: text, label: opt_adb_entity, hint: opt_adb_entity_hint }
+      - { id: apps, kind: text, label: opt_apps, hint: opt_apps_hint }
       - { id: sb_trigger_icon, kind: text, label: opt_sb_trigger_icon, hint: opt_sb_trigger_icon_hint }
-      - { id: tv_power_icon, kind: text, label: opt_tv_power_icon, hint: opt_tv_power_icon_hint }
+      - { id: apps_trigger_icon, kind: text, label: opt_apps_trigger_icon, hint: opt_apps_trigger_icon_hint }
       - { id: tv_trigger_icon, kind: text, label: opt_tv_trigger_icon, hint: opt_tv_trigger_icon_hint }
       - { id: sb_power_btn, kind: text, label: opt_sb_power_btn, hint: opt_sb_power_btn_hint }
       - { id: sb_power_icon, kind: text, label: opt_sb_power_icon, hint: opt_sb_power_icon_hint }
