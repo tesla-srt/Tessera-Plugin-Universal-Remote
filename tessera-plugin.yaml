@@ -1,6 +1,6 @@
 id: universal_remote
-version: 0.3.1
-api: "0.15"
+version: 0.4.0
+api: "0.26"
 icon: remote-tv
 maintainer: local
 license: MIT
@@ -14,10 +14,12 @@ flash_kb: 8
 permissions:
   home_assistant_actions:
     - remote.send_command
+    - remote.turn_on
     - media_player.volume_up
     - media_player.volume_down
     - media_player.volume_mute
     - androidtv.adb_command
+    - button.press
     - script.turn_on
 
 tiles:
@@ -29,15 +31,37 @@ tiles:
     domains: [media_player, remote]
     attributes: [is_volume_muted]
     options:
+      - id: platform
+        kind: choice
+        default: android_tv
+        label: opt_platform
+        hint: opt_platform_hint
+        choices:
+          - { value: android_tv, label: plat_android_tv }
+          - { value: apple_tv, label: plat_apple_tv }
+          - { value: roku, label: plat_roku }
+          - { value: fire_tv, label: plat_fire_tv }
+          - { value: generic, label: plat_generic }
       - { id: remote_id, kind: entity, domains: [remote], label: opt_remote_id, hint: opt_remote_id_hint }
       - { id: media_player_id, kind: entity, domains: [media_player], attributes: [is_volume_muted], label: opt_media_player_id, hint: opt_media_player_id_hint }
       - { id: adb_entity, kind: entity, domains: [media_player], label: opt_adb_entity, hint: opt_adb_entity_hint }
-      - { id: launch_kodi_script, kind: entity, domains: [script], label: opt_launch_kodi, hint: opt_launch_kodi_hint }
-      - { id: stop_kodi_script, kind: entity, domains: [script], label: opt_stop_kodi, hint: opt_stop_kodi_hint }
-      - { id: volume_via_media_player, kind: toggle, label: opt_vol_mp, hint: opt_vol_mp_hint, default: true }
-      - { id: touchpad_step_mm, kind: number, min: 3, max: 20, step: 1, unit: mm, default: 7, label: opt_step_mm, hint: opt_step_mm_hint }
-      - { id: touchpad_repeat_ms, kind: number, min: 50, max: 500, step: 10, unit: ms, default: 140, label: opt_repeat_ms, hint: opt_repeat_ms_hint }
-      - { id: touchpad_hold_ms, kind: number, min: 200, max: 2000, step: 50, unit: ms, default: 500, label: opt_touchpad_hold_ms, hint: opt_touchpad_hold_ms_hint }
-      - { id: back_hold_ms, kind: number, min: 100, max: 3000, step: 50, unit: ms, default: 300, label: opt_back_hold_ms, hint: opt_back_hold_ms_hint }
-      - { id: launch_kodi_hold_ms, kind: number, min: 500, max: 15000, step: 500, unit: ms, default: 10000, label: opt_launch_kodi_hold_ms, hint: opt_launch_kodi_hold_ms_hint }
-      - { id: kodi_menu_hold_ms, kind: number, min: 100, max: 3000, step: 50, unit: ms, default: 300, label: opt_kodi_menu_hold_ms, hint: opt_kodi_menu_hold_ms_hint }
+      - id: volume_position
+        kind: choice
+        default: right
+        label: opt_vol_pos
+        hint: opt_vol_pos_hint
+        choices:
+          - { value: right, label: pos_right }
+          - { value: left, label: pos_left }
+          - { value: bottom, label: pos_bottom }
+          - { value: top, label: pos_top }
+          - { value: none, label: pos_none }
+      - { id: top_row, kind: text, multiple: 6, label: opt_top_row, hint: opt_row_hint }
+      - { id: bottom_row, kind: text, multiple: 6, label: opt_bottom_row, hint: opt_row_hint }
+
+      - { id: pad_hold_action, kind: text, group: grp_touchpad, label: opt_pad_hold_action, hint: opt_pad_hold_action_hint }
+      - { id: touchpad_step_mm, kind: number, group: grp_touchpad, min: 3, max: 20, step: 1, unit: mm, default: 7, label: opt_step_mm, hint: opt_step_mm_hint }
+      - { id: touchpad_repeat_ms, kind: number, group: grp_touchpad, min: 50, max: 500, step: 10, unit: ms, default: 140, label: opt_repeat_ms, hint: opt_repeat_ms_hint }
+      - { id: touchpad_hold_ms, kind: number, group: grp_touchpad, min: 200, max: 2000, step: 50, unit: ms, default: 500, label: opt_touchpad_hold_ms, hint: opt_touchpad_hold_ms_hint }
+
+      - { id: volume_via_media_player, kind: toggle, group: grp_volume, default: true, label: opt_vol_mp, hint: opt_vol_mp_hint }
