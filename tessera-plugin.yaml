@@ -1,6 +1,6 @@
 id: universal_remote
 version: 0.3.1
-api: "0.26"
+api: "0.15"
 icon: remote-tv
 maintainer: local
 license: MIT
@@ -14,15 +14,11 @@ flash_kb: 8
 permissions:
   home_assistant_actions:
     - remote.send_command
-    - remote.turn_on
     - media_player.volume_up
     - media_player.volume_down
     - media_player.volume_mute
     - androidtv.adb_command
-    - remote.turn_on
-    - button.press
-    - script.living_room_launch_kodi
-    - script.force_stop_kodi_living_room
+    - script.turn_on
 
 tiles:
   - id: remote
@@ -33,11 +29,11 @@ tiles:
     domains: [media_player, remote]
     attributes: [is_volume_muted]
     options:
-      - { id: remote_id, kind: text, label: opt_remote_id, hint: opt_remote_id_hint }
-      - { id: media_player_id, kind: text, label: opt_media_player_id, hint: opt_media_player_id_hint }
-      - { id: adb_entity, kind: text, label: opt_adb_entity, hint: opt_adb_entity_hint }
-      - { id: launch_kodi_script, kind: text, label: opt_launch_kodi, hint: opt_launch_kodi_hint }
-      - { id: stop_kodi_script, kind: text, label: opt_stop_kodi, hint: opt_stop_kodi_hint }
+      - { id: remote_id, kind: entity, domains: [remote], label: opt_remote_id, hint: opt_remote_id_hint }
+      - { id: media_player_id, kind: entity, domains: [media_player], attributes: [is_volume_muted], label: opt_media_player_id, hint: opt_media_player_id_hint }
+      - { id: adb_entity, kind: entity, domains: [media_player], label: opt_adb_entity, hint: opt_adb_entity_hint }
+      - { id: launch_kodi_script, kind: entity, domains: [script], label: opt_launch_kodi, hint: opt_launch_kodi_hint }
+      - { id: stop_kodi_script, kind: entity, domains: [script], label: opt_stop_kodi, hint: opt_stop_kodi_hint }
       - { id: volume_via_media_player, kind: toggle, label: opt_vol_mp, hint: opt_vol_mp_hint, default: true }
       - { id: touchpad_step_mm, kind: number, min: 3, max: 20, step: 1, unit: mm, default: 7, label: opt_step_mm, hint: opt_step_mm_hint }
       - { id: touchpad_repeat_ms, kind: number, min: 50, max: 500, step: 10, unit: ms, default: 140, label: opt_repeat_ms, hint: opt_repeat_ms_hint }
@@ -45,33 +41,3 @@ tiles:
       - { id: back_hold_ms, kind: number, min: 100, max: 3000, step: 50, unit: ms, default: 300, label: opt_back_hold_ms, hint: opt_back_hold_ms_hint }
       - { id: launch_kodi_hold_ms, kind: number, min: 500, max: 15000, step: 500, unit: ms, default: 10000, label: opt_launch_kodi_hold_ms, hint: opt_launch_kodi_hold_ms_hint }
       - { id: kodi_menu_hold_ms, kind: number, min: 100, max: 3000, step: 50, unit: ms, default: 300, label: opt_kodi_menu_hold_ms, hint: opt_kodi_menu_hold_ms_hint }
-
-  - id: ir_bar
-    name: tile_ir_bar
-    icon: remote
-    sizes: { min: 2x1, max: 6x2 }
-    memory: 2000
-    domains: [button, remote, media_player]
-    options:
-      - { id: remote_id, kind: text, label: opt_remote_id, hint: opt_remote_id_hint }
-      - { id: adb_entity, kind: text, label: opt_adb_entity, hint: opt_adb_entity_hint }
-      - { id: apps, kind: text, label: opt_apps, hint: opt_apps_hint }
-      - { id: sb_trigger_icon, kind: text, label: opt_sb_trigger_icon, hint: opt_sb_trigger_icon_hint }
-      - { id: apps_trigger_icon, kind: text, label: opt_apps_trigger_icon, hint: opt_apps_trigger_icon_hint }
-      - { id: tv_trigger_icon, kind: text, label: opt_tv_trigger_icon, hint: opt_tv_trigger_icon_hint }
-      - { id: sb_power_btn, kind: text, label: opt_sb_power_btn, hint: opt_sb_power_btn_hint }
-      - { id: sb_power_icon, kind: text, label: opt_sb_power_icon, hint: opt_sb_power_icon_hint }
-      - { id: sb_bass_down_btn, kind: text, label: opt_sb_bass_down_btn, hint: opt_sb_bass_down_btn_hint }
-      - { id: sb_bass_down_icon, kind: text, label: opt_sb_bass_down_icon, hint: opt_sb_bass_down_icon_hint }
-      - { id: sb_bass_up_btn, kind: text, label: opt_sb_bass_up_btn, hint: opt_sb_bass_up_btn_hint }
-      - { id: sb_bass_up_icon, kind: text, label: opt_sb_bass_up_icon, hint: opt_sb_bass_up_icon_hint }
-      - { id: tv_power_btn, kind: text, label: opt_tv_power_btn, hint: opt_tv_power_btn_hint }
-      - { id: tv_card_power_icon, kind: text, label: opt_tv_card_power_icon, hint: opt_tv_card_power_icon_hint }
-      - { id: tv_source_btn, kind: text, label: opt_tv_source_btn, hint: opt_tv_source_btn_hint }
-      - { id: tv_source_icon, kind: text, label: opt_tv_source_icon, hint: opt_tv_source_icon_hint }
-      - { id: tv_left_btn, kind: text, label: opt_tv_left_btn, hint: opt_tv_left_btn_hint }
-      - { id: tv_left_icon, kind: text, label: opt_tv_left_icon, hint: opt_tv_left_icon_hint }
-      - { id: tv_select_btn, kind: text, label: opt_tv_select_btn, hint: opt_tv_select_btn_hint }
-      - { id: tv_select_icon, kind: text, label: opt_tv_select_icon, hint: opt_tv_select_icon_hint }
-      - { id: tv_right_btn, kind: text, label: opt_tv_right_btn, hint: opt_tv_right_btn_hint }
-      - { id: tv_right_icon, kind: text, label: opt_tv_right_icon, hint: opt_tv_right_icon_hint }
