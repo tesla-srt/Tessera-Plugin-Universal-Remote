@@ -1,0 +1,19 @@
+tiles:
+  remote:
+    state: playing
+    attributes:
+      is_volume_muted: false
+    options:
+      platform: android_tv
+      volume_position: right
+      top_row:
+        - back
+        - power
+        - home
+        - menu
+      bottom_row:
+        - rewind
+        - previous
+        - play_pause
+        - next
+        - fast_forward
