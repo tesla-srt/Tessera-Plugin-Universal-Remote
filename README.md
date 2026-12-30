@@ -1,5 +1,7 @@
 # Universal Remote — Tessera Plugin
 
+### C++ is untested, please follow up with any PR's
+
 A configurable media remote tile for **Tessera** and **TileScreen**, inspired by Home Assistant's `universal-remote-card`.
 
 ## Features
